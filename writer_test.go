@@ -733,9 +733,7 @@ func TestStaticFileServing_Concurrent(t *testing.T) {
 	var wg sync.WaitGroup
 	for range 20 {
 		for name, expectedContent := range files {
-			wg.Add(1)
-			go func(name, expectedContent string) {
-				defer wg.Done()
+			wg.Go(func() {
 				w := httptest.NewRecorder()
 				req := httptest.NewRequestWithContext(
 					t.Context(),
@@ -748,7 +746,7 @@ func TestStaticFileServing_Concurrent(t *testing.T) {
 					"file %s should return 200", name)
 				assert.Equal(t, expectedContent, w.Body.String(),
 					"file %s should return correct content", name)
-			}(name, expectedContent)
+			})
 		}
 	}
 	wg.Wait()
