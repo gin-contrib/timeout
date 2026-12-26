@@ -4,7 +4,7 @@ go 1.26.10
 
 require (
 	github.com/gin-contrib/timeout v1.2.1
-	github.com/gin-gonic/gin v1.12.0
+	github.com/gin-gonic/gin v1.13.0
 )
 
 require (
